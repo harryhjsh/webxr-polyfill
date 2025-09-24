@@ -15,15 +15,15 @@
 
 import EventTarget from '../lib/EventTarget';
 import now from '../lib/now';
-import XRFrame, {PRIVATE as XRFRAME_PRIVATE} from './XRFrame';
+import XRFrame, { PRIVATE as XRFRAME_PRIVATE } from './XRFrame';
+import XRInputSourceEvent from './XRInputSourceEvent';
+import XRInputSourcesChangeEvent from './XRInputSourcesChangeEvent';
 import XRReferenceSpace, {
   XRReferenceSpaceTypes
 } from './XRReferenceSpace';
 import XRRenderState from './XRRenderState';
-import XRInputSourceEvent from './XRInputSourceEvent';
 import XRSessionEvent from './XRSessionEvent';
 import XRSpace from './XRSpace';
-import XRInputSourcesChangeEvent from './XRInputSourcesChangeEvent';
 
 export const PRIVATE = Symbol('@@webxr-polyfill/XRSession');
 
@@ -294,6 +294,10 @@ export default class XRSession extends EventTarget {
    */
   get environmentBlendMode() {
     return this[PRIVATE].device.environmentBlendMode || 'opaque';
+  }
+
+  async getTrackedImageScores() {
+    return [];
   }
 
   /**
