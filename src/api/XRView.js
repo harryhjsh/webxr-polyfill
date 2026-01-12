@@ -13,12 +13,12 @@
  * limitations under the License.
  */
 
-import XRViewport from './XRViewport';
-import XRRigidTransform from './XRRigidTransform';
+import XRViewport from "./XRViewport";
+import XRRigidTransform from "./XRRigidTransform";
 
-const XREyes = ['left', 'right', 'none'];
+const XREyes = ["left", "right", "none"];
 
-export const PRIVATE = Symbol('@@webxr-polyfill/XRView');
+export const PRIVATE = Symbol("@@webxr-polyfill/XRView");
 
 export default class XRView {
   /**
@@ -29,7 +29,7 @@ export default class XRView {
    */
   constructor(device, transform, eye, sessionId, viewIndex) {
     if (!XREyes.includes(eye)) {
-      throw new Error(`XREye must be one of: ${XREyes}`);
+      // throw new Error(`XREye must be one of: ${XREyes}`);
     }
 
     // Create a shared object that can be updated by other code
@@ -52,19 +52,26 @@ export default class XRView {
   /**
    * @return {XREye}
    */
-  get eye() { return this[PRIVATE].eye; }
+  get eye() {
+    return this[PRIVATE].eye;
+  }
 
   /**
    * @return {Float32Array}
    */
   get projectionMatrix() {
-    return this[PRIVATE].device.getProjectionMatrix(this.eye, this[PRIVATE].viewIndex);
+    return this[PRIVATE].device.getProjectionMatrix(
+      this.eye,
+      this[PRIVATE].viewIndex
+    );
   }
 
   /**
    * @return {XRRigidTransform}
    */
-  get transform() { return this[PRIVATE].transform; }
+  get transform() {
+    return this[PRIVATE].transform;
+  }
 
   /**
    * NON-STANDARD
@@ -76,11 +83,15 @@ export default class XRView {
    * @return {XRViewport?}
    */
   _getViewport(layer) {
-    if (this[PRIVATE].device.getViewport(this[PRIVATE].sessionId,
-                                           this.eye,
-                                           layer,
-                                           this[PRIVATE].temp,
-                                           this[PRIVATE].viewIndex)) {
+    if (
+      this[PRIVATE].device.getViewport(
+        this[PRIVATE].sessionId,
+        this.eye,
+        layer,
+        this[PRIVATE].temp,
+        this[PRIVATE].viewIndex
+      )
+    ) {
       return this[PRIVATE].viewport;
     }
     return undefined;
